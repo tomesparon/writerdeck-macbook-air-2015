@@ -110,6 +110,8 @@ light -A 10       # increase by 10%
 light -U 10       # decrease by 10%
 ```
 
+sudo apt install brightnessctl
+
 ```
 apt install elinks w3c
 ```
