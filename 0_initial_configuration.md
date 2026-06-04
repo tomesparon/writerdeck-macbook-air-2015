@@ -110,10 +110,64 @@ light -A 10       # increase by 10%
 light -U 10       # decrease by 10%
 ```
 
-sudo apt install brightnessctl
+## browser of your needing it..
 
 ```
 apt install elinks w3c
 ```
 
+
+## other hardware keyboard backlight
+
+*June 4, 2026, additions*
+ 
+```bash
+brightnessctl --class=leds --device='smc::kbd_backlight' set +10%
+
+```
+
+```bash
+sudo usermod -aG video $USER
+
+```
+* add to bashrc or tmux conf
+```bash
+#bashrc
+alias kbd-off="brightnessctl -c leds -d 'smc::kbd_backlight' set 0"
+alias kbd-on="brightnessctl -c leds -d 'smc::kbd_backlight' set 100%"
+
+```
+
+```tmux
+set -g status-right " Power: #(acpi -b | awk '{print $4, $3}' | tr -d ',') | %H:%M %d-%b "
+
+```
+
+```bash
+tmux source-file ~/.tmux.conf
+
+```
+
+### d(alsa-utils)b
+If you need hardware audio output (such as an audio jack or internal speakers) to function in a minimal install, the Linux kernel needs user-space mixers to unmute the channels.
+ * **Install:** sudo apt install alsa-utils
+ * **How to integrate:** Run alsamixer to open a pseudo-GUI in your terminal. You can use the arrow keys to unmute the master channel and adjust volumes. You can also map commands like amixer sset Master 5%+ to custom scripts or hotkeys.
+
+
+
+### 4. Laptop Lid and Power Button Events (systemd-logind)
+Because you do not have a graphical desktop environment managing your hardware events, you must ensure systemd is explicitly configured to handle physical triggers, like closing the laptop lid, to save battery.
+ * Open the login daemon configuration:
+   ```bash
+   sudo nano /etc/systemd/logind.conf
+   
+   ```
+ * Ensure these lines are uncommented (remove the #) and set correctly:
+   ```ini
+   HandlePowerKey=poweroff
+   HandleLidSwitch=suspend
+   HandleLidSwitchExternalPower=ignore
+   
+   ```
+ * Restart the daemon to apply: sudo systemctl restart systemd-logind
 
